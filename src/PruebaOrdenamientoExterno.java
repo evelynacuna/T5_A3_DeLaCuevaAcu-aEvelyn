@@ -28,6 +28,10 @@ class OrdenamientoExterno{
 		return resultado;
 	}
 	
+	static long recorridos1 = 0;
+	static long comparaciones1 = 0;
+	static long intercambios1 = 0;
+	
 	public static int[] ordenarMezclaDirecta(int[]numeros) {
 		//Caso base 
 		if(numeros.length <= 1){
@@ -55,10 +59,13 @@ class OrdenamientoExterno{
 		int izq = 0, der = 0, res= 0;
 		
 		while(izq<izquierda.length && der < derecha.length) {
+			recorridos1++;
 			if(izquierda[izq]< derecha[der]) {
 				resultado[res++] = izquierda[izq++];
+				comparaciones1 ++;
 			}else {
 				resultado[res++] = derecha[der++];
+				comparaciones1++;
 			}
 		}
 		while(der<derecha.length) {
@@ -205,26 +212,42 @@ public class PruebaOrdenamientoExterno {
 		
 		
 		System.out.println("--------- MEZCLA DIRECTA -----------");
-		System.out.println("========= 1000 DATOS =======");
+		System.out.println("========= 1,000 DATOS =========");
 		long tInicio, tFin;
 		tInicio = System.nanoTime();
 		int[] ordenado = OrdenamientoExterno.ordenarMezclaDirecta(arrRandom);
 		tFin = System.nanoTime();
 		System.out.println("Tiempo de ejecucion: " + (tFin - tInicio));
 		System.out.println("Recorridos: ");
+		System.out.println("Comparaciones: ");
+		System.out.println("Intercambios: ");
 		
-		System.out.println("========= 10000 DATOS ===========");
-		System.out.println("Antes del ordenamiento");
-		System.out.println(Arrays.toString(arrRandom2));
+		System.out.println("========= 10,000 DATOS =========");
 		tInicio = System.nanoTime();
 		ordenado = OrdenamientoExterno.ordenarMezclaDirecta(arrRandom2);
 		tFin = System.nanoTime();
-		System.out.println("Despues de ordenamiento");
-		System.out.println(Arrays.toString(ordenado));
 		System.out.println("Tiempo de ejecucion: " + (tFin - tInicio) + " Nanosegundos");
+		System.out.println("Recorridos: " );
+		System.out.println("Comparaciones: ");
+		System.out.println("Intercambios: ");
 		
-		System.out.println("======= 1000000 DATOS ======");
+		System.out.println("========= 100,000 DATOS =========");
+		tInicio = System.nanoTime();
+		ordenado = OrdenamientoExterno.ordenarMezclaDirecta(arrRandom3);
+		tFin = System.nanoTime();
+		System.out.println("Tiempo de ejecucion: " + (tFin - tInicio) + " Nanosegundos");
+		System.out.println("Recorridos: ");
+		System.out.println("Comparaciones: ");
+		System.out.println("Intercambios: ");
 		
+		System.out.println("========= 1,000,000 DATOS =========");
+		tInicio = System.nanoTime();
+		ordenado = OrdenamientoExterno.ordenarMezclaDirecta(arrRandom4);
+		tFin = System.nanoTime();
+		System.out.println("Tiempo de ejecucion: " + (tFin - tInicio) + " Nanosegundos" );
+		System.out.println("Recorridos: ");
+		System.out.println("Comparaciones: ");
+		System.out.println("Intercambios: ");
 		//------------ MEZCLA NATURAL -------------
 		
 		int [] datos2 = {9,16,10,2,3,7,5,0,4,6,9,9,15,8,45,26,37,45,10,25,120};
