@@ -1,0 +1,235 @@
+import java.util.Arrays;
+import java.util.Random;
+
+
+class OrdenamientoExterno{
+	
+	//----- METODO DE INTERCALACION -------
+	
+	public static int[] intercalar(int [] listaA, int[]listaB) {
+		int recorridos = 0;
+		int [] resultado = new int[listaA.length + listaB.length];
+		
+		int i=0, j=0, k=0;
+		
+		while(i<listaA.length && j< listaB.length) {
+			recorridos ++;
+			if(listaA[i]<=listaB[j]) {
+				resultado [k++] = listaA[i++];
+			}else {
+				resultado[k++]= listaB[j++];
+			}
+		}
+		while (i<listaA.length) resultado[k++] = listaA[i++];
+		while(j<listaB.length) resultado[k++] = listaB[j++];
+		
+			
+		
+		return resultado;
+	}
+	
+	public static int[] ordenarMezclaDirecta(int[]numeros) {
+		//Caso base 
+		if(numeros.length <= 1){
+			return numeros;
+		}
+		
+		int mitad = numeros.length/2;
+		int [] izquierda = Arrays.copyOfRange(numeros, 0, mitad);
+		int [] derecho = Arrays.copyOfRange(numeros, mitad, numeros.length);
+		
+		//Ordenar vectores Auxiliares
+		
+		int[] izquierdaOrdenado = ordenarMezclaDirecta(izquierda);
+		int[]derechaOrdenado = ordenarMezclaDirecta(derecho);
+		
+		//Retorno de vectores ordenados 
+		
+		return mezclaDirecta(izquierdaOrdenado, derechaOrdenado);
+	}
+	
+	private static int[] mezclaDirecta(int[]izquierda, int[]derecha) {
+		
+		int[]resultado = new int [izquierda.length + derecha.length];
+		
+		int izq = 0, der = 0, res= 0;
+		
+		while(izq<izquierda.length && der < derecha.length) {
+			if(izquierda[izq]< derecha[der]) {
+				resultado[res++] = izquierda[izq++];
+			}else {
+				resultado[res++] = derecha[der++];
+			}
+		}
+		while(der<derecha.length) {
+			resultado[res++] = derecha[der++];
+		}
+		
+		while(izq < izquierda.length) {
+			resultado[res++] = izquierda[izq++];
+		}
+		
+		return resultado;
+	}
+	
+	
+	static long recorridos = 0;
+	static long comparaciones = 0;
+	static long intercambios = 0;
+		
+	
+	public void ordenarMezclaNatural (int [] datos) {
+		while (!estaOrdenado(datos)) {
+			recorridos++;
+			
+			int inicio1 = 0;
+			
+			while(inicio1 < datos.length-1) {
+				int fin1 = encontrarFinSecuencia(datos, inicio1);
+				
+				if(fin1 == datos.length-1) {
+					break;
+				}
+				int inicio2 = fin1 + 1;
+				int fin2 = encontrarFinSecuencia(datos, inicio2);
+				
+				mezclar(datos,inicio1,fin1,inicio2,fin2);
+				
+				inicio1 = fin2 + 1;
+			}
+		}
+	}
+	
+	private int encontrarFinSecuencia(int[] datos, int inicio) {
+		while (inicio < datos.length -1) {
+			comparaciones++;
+			
+			if(datos[inicio]<= datos[inicio+1]) {
+				inicio++;
+			}else {
+				break;
+			}
+			
+		}
+		return inicio;
+	}
+	
+	private void mezclar(int[] datos, int inicio1, int fin1, int inicio2, int fin2) {
+		 int [] aux = new int[fin2 - inicio1 + 1];
+		 
+		 int i = inicio1;
+		 int j = inicio2;
+		 int k = 0;
+		 
+		 while (i<= fin1 && j<= fin2) {
+			 comparaciones++;
+			 
+			 if(datos[i]<= datos[j]) {
+				 aux[k++] = datos[i++];
+			 }else {
+				 aux[k++] = datos[j++];
+				 
+			 }
+		 }
+		 
+		 while(i<= fin1) {
+			 aux[k++] = datos[i++];
+		 }
+		 while (j<= fin2) {
+			 aux[k++] = datos[j++];
+		 }
+		 
+		 for(int x = 0; x< aux.length; x++) {
+			 datos[inicio1 + x] = aux[x];
+			 intercambios++;
+		 }
+		 
+	}
+	
+	private boolean estaOrdenado(int[] datos) {
+		for (int i=0; i< datos.length - 1;i++ ) {
+			comparaciones++;
+			
+			if(datos[i] > datos[i+1]) {
+				return false;
+			}
+		}
+		return true;
+	}
+	
+}
+public class PruebaOrdenamientoExterno {
+
+	public static void main(String[] args) {
+		
+		int[] datosA = {1,2,4,6};
+		int[]datosB = {3,5};
+		
+		Random rm = new Random();
+		int arrRandom[] = new int [1000];
+		int arrRandom2[] = new int [10000];
+		int arrRandom3[] = new int [100000];
+		int arrRandom4 [] = new int [1000000];
+		
+		//For de 1000 datos
+		for(int i=0; i<arrRandom.length; i++) {
+			int n = rm.nextInt(1000);
+			arrRandom[i]+= n;
+		}
+		
+		//For de 10000 datos 
+		for (int i=0; i<arrRandom2.length; i++) {
+			int n = rm.nextInt(1000);
+			arrRandom2[i] += n;
+		}
+		
+		//For de 100000 datos 
+		for (int i = 0; i<arrRandom3.length; i++) {
+			int n = rm.nextInt(1000);
+			arrRandom3[i] += n;
+		}
+		
+		//For de 1000000 datos 
+		for (int i = 0; i<arrRandom4.length; i++) {
+			int n = rm.nextInt(1000);
+			arrRandom4[i] += n;
+		}
+		
+		
+		
+		int[] listaOrdenada = OrdenamientoExterno.intercalar(datosA, datosB);
+
+		System.out.println(Arrays.toString(listaOrdenada));
+		
+		int[] datos = {9,16,10,2,3,7,5,0,4,6,9,9,15,8,45,26,37,45,10,25,120};
+		
+		
+		System.out.println("--------- MEZCLA DIRECTA -----------");
+		System.out.println("========= 1000 DATOS =======");
+		long tInicio, tFin;
+		tInicio = System.nanoTime();
+		int[] ordenado = OrdenamientoExterno.ordenarMezclaDirecta(arrRandom);
+		tFin = System.nanoTime();
+		System.out.println("Tiempo de ejecucion: " + (tFin - tInicio));
+		System.out.println("Recorridos: ");
+		
+		System.out.println("========= 10000 DATOS ===========");
+		System.out.println("Antes del ordenamiento");
+		System.out.println(Arrays.toString(arrRandom2));
+		tInicio = System.nanoTime();
+		ordenado = OrdenamientoExterno.ordenarMezclaDirecta(arrRandom2);
+		tFin = System.nanoTime();
+		System.out.println("Despues de ordenamiento");
+		System.out.println(Arrays.toString(ordenado));
+		System.out.println("Tiempo de ejecucion: " + (tFin - tInicio) + " Nanosegundos");
+		
+		System.out.println("======= 1000000 DATOS ======");
+		
+		//------------ MEZCLA NATURAL -------------
+		
+		int [] datos2 = {9,16,10,2,3,7,5,0,4,6,9,9,15,8,45,26,37,45,10,25,120};
+		
+		//int [] order = OrdenamientoExterno.ordenarMezclaNatural(datos2);
+	}
+
+}
