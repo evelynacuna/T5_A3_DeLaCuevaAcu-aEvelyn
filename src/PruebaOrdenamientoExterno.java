@@ -315,21 +315,21 @@ public class PruebaOrdenamientoExterno {
 		System.out.println("Tiempo de ejecucion: " + (tFin - tInicio) + " Nanosegundos");
 		OrdenamientoExterno.resultados2();
 		
-		System.out.println("========= 10,000 DATOS =========");
+		System.out.println("\n========= 10,000 DATOS =========");
 		tInicio = System.nanoTime();
 		int[] listaOrdenada2 = OrdenamientoExterno.intercalar(arr2A, arr2B);
 		tFin = System.nanoTime();
 		System.out.println("Tiempo de ejecucion: " + (tFin - tInicio) + " Nanosegundos");
 		OrdenamientoExterno.resultados2();
 		
-		System.out.println("========= 100,000 DATOS =========");
+		System.out.println("\n========= 100,000 DATOS =========");
 		tInicio = System.nanoTime();
 		int[] listaOrdenada3 = OrdenamientoExterno.intercalar(arr3A, arr3B);
 		tFin = System.nanoTime();
 		System.out.println("Tiempo de ejecucion: " + (tFin - tInicio) + " Nanosegundos");
 		OrdenamientoExterno.resultados2();
 		
-		System.out.println("========= 1,000,000 DATOS =========");
+		System.out.println("\n========= 1,000,000 DATOS =========");
 		tInicio = System.nanoTime();
 		int[] listaOrdenada4 = OrdenamientoExterno.intercalar(arr4A, arr4B);
 		tFin = System.nanoTime();
